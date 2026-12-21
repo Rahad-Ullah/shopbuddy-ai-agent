@@ -1,11 +1,15 @@
+import { findOrder } from "@/lib/orders";
 import { google } from "@ai-sdk/google";
 import {
   convertToModelMessages,
   createUIMessageStreamResponse,
+  isStepCount,
   streamText,
+  tool,
   toUIMessageStream,
   UIMessage,
 } from "ai";
+import z from "zod";
 
 export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
@@ -15,6 +19,19 @@ export async function POST(req: Request) {
     instructions:
       "You are ShopBuddy, the friendly support assistant for Gadget Hub, a small online gadget shop. Keep your answer short and helpful.",
     messages: await convertToModelMessages(messages),
+    stopWhen: isStepCount(5),
+    tools: {
+      getOrderStatus: tool({
+        description: "Get the status of a Gadget Hub order by it's order id.",
+        inputSchema: z.object({
+          orderId: z.string().describe("The order id, for example ORD-1042"),
+        }),
+        execute: async ({ orderId }) => {
+          const order = findOrder(orderId);
+          return order ?? { error: "Order not found." };
+        },
+      }),
+    },
   });
 
   return createUIMessageStreamResponse({
