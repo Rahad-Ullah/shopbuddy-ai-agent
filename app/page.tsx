@@ -1,0 +1,7 @@
+"use client";
+
+import { ChatWindow } from "@/components/chat-window";
+
+export default function Home() {
+  return <ChatWindow messages={[]} status={"ready"} onSend={() => {}} />;
+}
