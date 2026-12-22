@@ -56,7 +56,9 @@ export function ChatWindow({
           <div
             key={message.id}
             className={
-              message.role === "user" ? "flex justify-end" : "flex justify-start"
+              message.role === "user"
+                ? "flex justify-end"
+                : "flex justify-start"
             }
           >
             <div
@@ -75,7 +77,9 @@ export function ChatWindow({
         ))}
 
         {status === "submitted" && (
-          <p className="text-sm text-zinc-500">ShopBuddy is thinking…</p>
+          <p className="text-sm text-zinc-500">
+            ShopBuddy is thinking... <span className="animate-pulse">💭</span>
+          </p>
         )}
         <div ref={bottomRef} />
       </main>

@@ -11,6 +11,9 @@ import {
 } from "ai";
 import z from "zod";
 
+// demo customer id
+const CURRENT_CUSTOMER_ID = "CUST-1";
+
 export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
 
@@ -28,7 +31,10 @@ export async function POST(req: Request) {
         }),
         execute: async ({ orderId }) => {
           const order = findOrder(orderId);
-          return order ?? { error: "Order not found." };
+          if (!order || order.customerId !== CURRENT_CUSTOMER_ID) {
+            return { error: "Order not found." };
+          }
+          return { item: order.item, status: order.status, eta: order.eta };
         },
       }),
     },

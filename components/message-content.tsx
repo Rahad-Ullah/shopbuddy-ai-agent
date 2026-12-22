@@ -12,11 +12,15 @@ export function MessageContent({ message }: MessageContentProps) {
       return <p key={index}>{part.text}</p>;
     }
     if (part.type === "tool-getOrderStatus") {
+      if (part.state !== "output-available") {
+        <p key={index} className="tool-note">
+          Looking up order...
+        </p>;
+      }
+      const output = part.output as { error?: string };
       return (
         <p key={index} className="tool-note">
-          {part.state === "output-available"
-            ? "Order found ✔"
-            : "Looking up order..."}
+          {output.error ? "Order not found ✖" : "Order found ✔"}
         </p>
       );
     }
