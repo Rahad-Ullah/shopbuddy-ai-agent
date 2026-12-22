@@ -11,6 +11,15 @@ export function MessageContent({ message }: MessageContentProps) {
     if (part.type === "text") {
       return <p key={index}>{part.text}</p>;
     }
+    if (part.type === "tool-getOrderStatus") {
+      return (
+        <p key={index} className="tool-note">
+          {part.state === "output-available"
+            ? "Order found ✔"
+            : "Looking up order..."}
+        </p>
+      );
+    }
     return null;
   });
 }
