@@ -77,8 +77,8 @@ export function ChatWindow({
         ))}
 
         {status === "submitted" && (
-          <p className="text-sm text-zinc-500">
-            ShopBuddy is thinking... <span className="animate-pulse">💭</span>
+          <p className="text-sm text-zinc-500 animate-pulse">
+            ShopBuddy is thinking... 💭
           </p>
         )}
         <div ref={bottomRef} />

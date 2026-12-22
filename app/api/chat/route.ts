@@ -37,6 +37,23 @@ export async function POST(req: Request) {
           return { item: order.item, status: order.status, eta: order.eta };
         },
       }),
+      refundOrder: tool({
+        description:
+          "Refund a Gadget Hub order. Use it only the customer asks for a refund.",
+        inputSchema: z.object({
+          orderId: z.string().describe("The order id to refund"),
+        }),
+        execute: async ({ orderId }) => {
+          const order = findOrder(orderId);
+          if (!order || order.customerId !== CURRENT_CUSTOMER_ID) {
+            return { error: "Order not found." };
+          }
+          return { refunded: true, orderId: order.id, amount: order.price };
+        },
+      }),
+    },
+    toolApproval: {
+      refundOrder: "user-approval",
     },
   });
 
